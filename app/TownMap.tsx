@@ -108,6 +108,8 @@ export default function TownMap() {
   const [openId, setOpenId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const place = PLACES.find((p) => p.id === openId) ?? null;
+  /** 番号順（相談室から時計回り）に並べる */
+  const ordered = [...PLACES].sort((a, b) => a.no - b.no);
   const close = useCallback(() => setOpenId(null), []);
 
   useEffect(() => {
@@ -175,7 +177,7 @@ export default function TownMap() {
             ))}
           </div>
 
-          {PLACES.map((p) => {
+          {ordered.map((p) => {
             const [x1, y1, x2, y2] = p.rect;
             return (
               <button
@@ -194,7 +196,7 @@ export default function TownMap() {
             );
           })}
 
-          {PLACES.map((p) => (
+          {ordered.map((p) => (
             <button
               key={`pin-${p.id}`}
               className={`pin ${p.opens.kind === "construction" ? "is-soon" : ""}`}
@@ -210,7 +212,7 @@ export default function TownMap() {
 
         {/* 案内図の凡例：スマホでは地図の文字が小さいので、番号と名前をここで選べるようにする */}
         <ol className="map-key" aria-label="地図の番号と場所">
-          {PLACES.map((p) => (
+          {ordered.map((p) => (
             <li key={p.id}>
               <button onClick={() => setOpenId(p.id)} aria-haspopup="dialog">
                 <span className="key-no">{p.no}</span>
